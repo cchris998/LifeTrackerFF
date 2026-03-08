@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - Dashboard</title>
+    <meta name="description" content="Books tab for tracking reading progress and history">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="books.css">
+    <script src="theme.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="top-section">
+            <h1 class="page-title">Books</h1>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- Summary Area -->
+            <section class="card summary-card gradient-bg">
+                <h2 class="card-title text-white">Reading Summary</h2>
+
+                <div class="summary-main">
+                    <span class="summary-label">Average Completion</span>
+                    <h1 class="summary-huge" id="summary-avg-pct">0%</h1>
+                </div>
+
+                <div class="summary-details">
+                    <div class="summary-block">
+                        <span class="summary-label">Total Books</span>
+                        <span class="summary-val" id="summary-total">0</span>
+                    </div>
+                    <div class="summary-block" style="text-align: center;">
+                        <span class="summary-label">In Progress</span>
+                        <span class="summary-val" id="summary-progress">0</span>
+                    </div>
+                    <div class="summary-block" style="text-align: right;">
+                        <span class="summary-label">Completed</span>
+                        <span class="summary-val" id="summary-completed">0</span>
+                    </div>
+                </div>
+
+                <div class="summary-details mt-sm">
+                    <div class="summary-block">
+                        <span class="summary-label">Pages Read</span>
+                        <span class="summary-val" id="summary-pages-read">0</span>
+                    </div>
+                    <div class="summary-block" style="text-align: center;">
+                        <span class="summary-label">Updates Logged</span>
+                        <span class="summary-val" id="summary-total-updates">0</span>
+                    </div>
+                    <div class="summary-block" style="text-align: right;">
+                        <span class="summary-label">Active Book</span>
+                        <span class="summary-val" id="summary-recent-book"
+                            style="font-size: 13px; max-width: 90px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sorting Controls -->
+            <div class="sort-controls">
+                <label for="sort-select">Sort By:</label>
+                <select id="sort-select" class="sort-select">
+                    <option value="updated">Last Updated</option>
+                    <option value="completion">Completion %</option>
+                    <option value="title">Title (A-Z)</option>
+                </select>
+            </div>
+
+            <!-- Add / Edit Book Form -->
+            <section class="card" id="form-card">
+                <h2 class="card-title" id="form-title"><i class="fa-solid fa-book-open"></i> Add New Book</h2>
+                <form id="book-form" class="book-form">
+                    <input type="hidden" id="book-id">
+
+                    <div class="input-group">
+                        <label for="book-title">Book Title <span class="req">*</span></label>
+                        <input type="text" id="book-title" placeholder="e.g. Atomic Habits" required>
+                    </div>
+
+                    <div class="form-row" id="first-add-fields">
+                        <div class="input-group flex-1">
+                            <label for="book-author">Author</label>
+                            <input type="text" id="book-author" placeholder="e.g. James Clear">
+                        </div>
+                        <div class="input-group flex-1">
+                            <label for="book-total-pages">Total Pages <span class="req">*</span></label>
+                            <input type="number" id="book-total-pages" placeholder="e.g. 320" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="book-current-page">Current Page <span class="req">*</span></label>
+                        <input type="number" id="book-current-page" placeholder="e.g. 110" min="0" required>
+                    </div>
+
+                    <div class="input-group" id="update-note-group">
+                        <label for="book-update-note">Progress Note <span
+                                style="font-size: 11px; color: var(--text-secondary);">(Optional)</span></label>
+                        <input type="text" id="book-update-note"
+                            placeholder="What did you learn? (e.g. Finished Chapter 3)">
+                    </div>
+
+                    <div class="form-row" id="first-add-date">
+                        <div class="input-group flex-1">
+                            <label for="book-started">Started Date</label>
+                            <input type="date" id="book-started">
+                        </div>
+                    </div>
+
+                    <div id="form-error" class="error-msg hidden"></div>
+
+                    <div class="form-actions" id="form-actions">
+                        <button type="submit" class="btn-primary" id="submit-btn" style="flex: 1;">Save Book</button>
+                        <button type="button" class="btn-primary-outline hidden" id="cancel-edit-btn"
+                            onclick="cancelEdit()">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- In Progress List -->
+            <div class="section-header">
+                <h3>Currently Reading</h3>
+            </div>
+            <div id="in-progress-container" class="books-container"></div>
+
+            <!-- Completed List -->
+            <div class="section-header mt-lg" id="completed-header">
+                <h3>Read Library <span class="header-badge">✅</span></h3>
+            </div>
+            <div id="completed-container" class="books-container"></div>
+
+            <div style="height: 20px;"></div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="books.html" class="nav-item active">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Books</span>
+            </a>
+            <a href="gaming.html" class="nav-item">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Gaming</span>
+            </a>
+            <a href="finance.html" class="nav-item">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Finance</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- History Modal Overlay -->
+    <div class="modal-overlay hidden" id="history-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-book-title">Book Title</h3>
+                <button class="modal-close" onclick="closeHistoryModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="analytics-row">
+                    <div class="analytics-card">
+                        <span class="analytics-label">Pace</span>
+                        <span class="analytics-val" id="modal-consistency">Steady</span>
+                    </div>
+                    <div class="analytics-card">
+                        <span class="analytics-label">Avg Session</span>
+                        <span class="analytics-val" id="modal-avg-inc">+20 pgs</span>
+                    </div>
+                </div>
+
+                <h4 style="margin: 20px 0 12px; font-size: 15px;">Reading Log</h4>
+                <div class="bar-chart" id="modal-timeline">
+                    <!-- Timeline entries injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="books.js"></script>
+</body>
+
+</html>

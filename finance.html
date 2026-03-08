@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance - Debt Tracker</title>
+    <meta name="description" content="Finance tab for managing and tracking debts">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="finance.css">
+    <script src="theme.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="top-section">
+            <h1 class="page-title">Finance</h1>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- Summary Area -->
+            <section class="card summary-card gradient-bg">
+                <h2 class="card-title text-white">Debt Summary</h2>
+
+                <div class="summary-main">
+                    <span class="summary-label">Total Outstanding</span>
+                    <h1 class="summary-huge" id="summary-total-used">$0.00</h1>
+                </div>
+
+                <div class="summary-details">
+                    <div class="summary-block">
+                        <span class="summary-label">Total Limit/Original</span>
+                        <span class="summary-val" id="summary-total-limit">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="progress-section mt-16">
+                    <div class="progress-header">
+                        <span class="progress-label text-white-80">Overall Paid Off</span>
+                        <span class="progress-value text-white" id="summary-overall-pct">0%</span>
+                    </div>
+                    <div class="progress-bar-bg-dark">
+                        <div class="progress-bar-fill fill-white" id="summary-overall-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Debt Form -->
+            <section class="card">
+                <h2 class="card-title"><i class="fa-solid fa-plus-circle"></i> Add New Debt</h2>
+                <form id="add-debt-form" class="debt-form">
+                    <div class="input-group">
+                        <label for="debt-name">Debt Name <span class="req">*</span></label>
+                        <input type="text" id="debt-name" placeholder="e.g. RBC Visa" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="debt-category">Category <span class="req">*</span></label>
+                        <select id="debt-category" required>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Loan">Loan</option>
+                            <option value="Miscellaneous">Miscellaneous</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group flex-1">
+                            <label for="debt-total" id="label-total">Limit / Original <span class="req">*</span></label>
+                            <input type="number" id="debt-total" placeholder="e.g. 30000" min="0.01" step="0.01"
+                                required>
+                        </div>
+                        <div class="input-group flex-1">
+                            <label for="debt-used" id="label-used">Used / Remaining <span class="req">*</span></label>
+                            <input type="number" id="debt-used" placeholder="e.g. 9000" min="0" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group flex-1">
+                            <label for="debt-interest">Interest Rate (%)</label>
+                            <input type="number" id="debt-interest" placeholder="19.99" min="0" step="0.01">
+                        </div>
+                        <div class="input-group flex-1">
+                            <label for="debt-min-payment">Min Payment</label>
+                            <input type="number" id="debt-min-payment" placeholder="e.g. 150" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="debt-notes">Notes</label>
+                        <input type="text" id="debt-notes" placeholder="Optional notes...">
+                    </div>
+
+                    <div id="form-error" class="error-msg hidden"></div>
+
+                    <button type="submit" class="btn-primary">Add Debt</button>
+                </form>
+            </section>
+
+            <!-- Debts List -->
+            <div class="section-header">
+                <h3>Your Debts</h3>
+            </div>
+            <div id="debts-list-container" class="debts-container">
+                <!-- Javascript will render cards here -->
+            </div>
+
+            <!-- Spacer for bottom padding -->
+            <div style="height: 20px;"></div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="books.html" class="nav-item">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Books</span>
+            </a>
+            <a href="gaming.html" class="nav-item">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Gaming</span>
+            </a>
+            <a href="finance.html" class="nav-item active">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Finance</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Link to Javascript Logic -->
+    <script src="finance.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,366 @@
+:root {
+    /* DEFAULT (Light Mode) */
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --color-green: #10b981;
+    --color-red: #ef4444;
+    --color-blue: #3b82f6;
+    --color-border: #f1f5f9;
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.03);
+    --border-radius: 20px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f1115;
+    /* Near black */
+    --card-bg: #1c1f26;
+    /* Charcoal */
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --color-green: #10b981;
+    --color-red: #f87171;
+    --color-blue: #60a5fa;
+    --color-border: rgba(255, 255, 255, 0.05);
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #cbd5e1;
+    /* Outer background to show the frame */
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 414px;
+    /* Phone dimensions */
+    min-height: 896px;
+    /* iPhone 11 Pro Max logical height approx */
+    background-color: var(--bg-color);
+    border-radius: 40px;
+    /* Phone bezel curve */
+    border: 8px solid #ffffff;
+    /* Bezel */
+    position: relative;
+    padding-bottom: 90px;
+    /* Space for bottom nav */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* Custom Scrollbar for app container */
+.app-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* Top Section */
+.top-section {
+    padding: 60px var(--spacing-lg) var(--spacing-lg);
+    background-color: var(--bg-color);
+}
+
+.net-worth-title {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: var(--spacing-md);
+}
+
+.sub-metrics {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.value {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.positive {
+    color: var(--color-green);
+}
+
+.negative {
+    color: var(--color-red);
+}
+
+.trend-graph {
+    width: 100%;
+    height: 48px;
+    margin-top: var(--spacing-sm);
+}
+
+.sparkline {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.sparkline-path {
+    animation: draw 2s ease-out forwards;
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Dashboard Content */
+.dashboard-content {
+    padding: 0 var(--spacing-lg) 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: calc(100% - 250px);
+    overflow-y: auto;
+}
+
+.dashboard-content::-webkit-scrollbar {
+    display: none;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-title i {
+    color: var(--text-secondary);
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+.card-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.primary-metrics {
+    display: flex;
+    justify-content: space-between;
+}
+
+.metric-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.metric-value {
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trophy-icon {
+    font-size: 15px;
+    color: #f59e0b;
+}
+
+.metric-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Progress Sections */
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.progress-label {
+    color: var(--text-secondary);
+}
+
+.progress-value {
+    font-weight: 600;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background-color: var(--color-border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease-in-out;
+}
+
+.progress-blue .progress-bar-fill {
+    background-color: var(--color-blue);
+}
+
+.progress-blue .progress-value {
+    color: var(--color-blue);
+}
+
+.progress-red .progress-bar-fill {
+    background-color: var(--color-red);
+}
+
+.progress-red .progress-value {
+    color: var(--color-red);
+}
+
+/* Mini Chart */
+.mini-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.allocation-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--color-border);
+    border-radius: 4px;
+    display: flex;
+    overflow: hidden;
+    margin-top: 2px;
+}
+
+.alloc-segment {
+    height: 100%;
+    transition: opacity 0.2s ease;
+}
+
+.alloc-segment:hover {
+    opacity: 0.8;
+}
+
+.alloc-legend {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--card-bg);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-around;
+    padding: 16px 0 28px;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+    z-index: 10;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+    width: 60px;
+}
+
+.nav-item i {
+    font-size: 20px;
+    opacity: 0.8;
+}
+
+.nav-item.active {
+    color: var(--text-primary);
+}
+
+.nav-item.active i {
+    opacity: 1;
+}
+
+.nav-item:hover {
+    color: var(--text-primary);
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <meta name="description" content="A clean, modern mobile app homepage mock-up.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dash.css">
+    <script src="theme.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Top Section -->
+        <header class="top-section">
+            <div class="dash-header">
+                <div class="header-pill">Overview</div>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                        <i id="theme-toggle-icon" class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="icon-btn" title="Profile"><i class="fa-solid fa-user"></i></button>
+                </div>
+            </div>
+
+            <div class="master-stat-container">
+                <h1 class="master-stat" id="home-master-stat">0%</h1>
+                <div class="master-stat-sub">
+                    <span>Total Progress Score</span>
+                    <i class="fa-regular fa-eye stat-eye" onclick="toggleMasterStat()"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- Quick Overview Cards -->
+            <section class="overview-grid">
+
+                <!-- Finance Quick Card -->
+                <div class="overview-card" onclick="window.location.href='finance.html'">
+                    <div class="oc-header">
+                        <span class="oc-title"><i class="fa-solid fa-wallet"></i> Finance</span>
+                    </div>
+                    <div class="oc-main">
+                        <span class="oc-big-val" id="oc-finance-val">$0</span>
+                    </div>
+                    <div class="oc-sub" id="oc-finance-sub">0 debts tracked</div>
+                    <div class="oc-progress-container progress-red">
+                        <div class="oc-progress-labels">
+                            <span>Paid Off</span>
+                            <span id="oc-finance-pct">0%</span>
+                        </div>
+                        <div class="oc-progress-bg">
+                            <div class="oc-progress-fill" id="oc-finance-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gaming Quick Card -->
+                <div class="overview-card" onclick="window.location.href='gaming.html'">
+                    <div class="oc-header">
+                        <span class="oc-title"><i class="fa-solid fa-gamepad"></i> Gaming</span>
+                    </div>
+                    <div class="oc-main">
+                        <span class="oc-big-val" id="oc-gaming-val">0</span>
+                        <span class="oc-unit">games</span>
+                    </div>
+                    <div class="oc-sub" id="oc-gaming-sub">0 completed</div>
+                    <div class="oc-progress-container progress-blue">
+                        <div class="oc-progress-labels">
+                            <span>Avg Completion</span>
+                            <span id="oc-gaming-pct">0%</span>
+                        </div>
+                        <div class="oc-progress-bg">
+                            <div class="oc-progress-fill" id="oc-gaming-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Books Quick Card -->
+                <div class="overview-card" onclick="window.location.href='books.html'">
+                    <div class="oc-header">
+                        <span class="oc-title"><i class="fa-solid fa-book-open"></i> Books</span>
+                    </div>
+                    <div class="oc-main">
+                        <span class="oc-big-val" id="oc-books-val">0</span>
+                        <span class="oc-unit">pages read</span>
+                    </div>
+                    <div class="oc-sub" id="oc-books-sub">0 books tracked</div>
+                    <div class="oc-progress-container progress-green">
+                        <div class="oc-progress-labels">
+                            <span>Avg Progress</span>
+                            <span id="oc-books-pct">0%</span>
+                        </div>
+                        <div class="oc-progress-bg">
+                            <div class="oc-progress-fill" id="oc-books-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Expanded Trackers List -->
+            <div class="trackers-section">
+                <h3 class="trackers-title">Your Trackers</h3>
+
+                <div class="tracker-list">
+                    <!-- Finance Row -->
+                    <div class="tracker-row" onclick="window.location.href='finance.html'">
+                        <div class="row-icon bg-red"><i class="fa-solid fa-wallet"></i></div>
+                        <div class="row-info">
+                            <span class="row-title">Debt Tracker</span>
+                            <span class="row-sub" id="row-finance-sub">Tracking 0 accounts</span>
+                        </div>
+                        <div class="row-stat">
+                            <span class="row-val text-red" id="row-finance-val">$0</span>
+                            <i class="fa-solid fa-chevron-right row-arrow"></i>
+                        </div>
+                    </div>
+
+                    <!-- Gaming Row -->
+                    <div class="tracker-row" onclick="window.location.href='gaming.html'">
+                        <div class="row-icon bg-blue"><i class="fa-solid fa-gamepad"></i></div>
+                        <div class="row-info">
+                            <span class="row-title">Game Library</span>
+                            <span class="row-sub" id="row-gaming-sub">0 in progress</span>
+                        </div>
+                        <div class="row-stat">
+                            <span class="row-val text-blue" id="row-gaming-val">0% avg</span>
+                            <i class="fa-solid fa-chevron-right row-arrow"></i>
+                        </div>
+                    </div>
+
+                    <!-- Books Row -->
+                    <div class="tracker-row" onclick="window.location.href='books.html'">
+                        <div class="row-icon bg-green"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="row-info">
+                            <span class="row-title">Reading Log</span>
+                            <span class="row-sub" id="row-books-sub">0 read</span>
+                        </div>
+                        <div class="row-stat">
+                            <span class="row-val text-green" id="row-books-val">0 pgs</span>
+                            <i class="fa-solid fa-chevron-right row-arrow"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="height: 30px;"></div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="books.html" class="nav-item">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Books</span>
+            </a>
+            <a href="gaming.html" class="nav-item">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Gaming</span>
+            </a>
+            <a href="finance.html" class="nav-item">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Finance</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
